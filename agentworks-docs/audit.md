@@ -37,3 +37,10 @@
 **Context**: Step 2 done; committing.
 
 ---
+## Implementation — Step 4: store UI
+**Timestamp**: 2026-12-05T11:18:00+07:00
+**User Message**: "Tiếp tục bước 4" and mid-work steering "check error nơ"
+**Agent Reply**: Built store UI: react-router, CartProvider (localStorage, survives refresh), Header with cart unit count, Home (grid, diacritic-insensitive search, category+grade filters, sold-out tag), ProductPage (grade meaning, battery bar + number, stock, qty picker, add to cart), CartPage (qty edit capped at stock, remove, subtotal/shipping/total), CheckoutPage (4 required fields + phone ^0\d{9}$ and email regex, server placeOrder), ConfirmationPage (code + total), OrderLookup bonus (phone -> orders, backend ?phone filter added). Brand styles: Instrument fonts, panel radius, per-grade badge colors, battery bar. Fixed TS6133 unused import found by build check (steering). tsc build OK, 4 vitest + 33 pytest green.
+**Context**: Step 4 committed. Console-error check happens in e2e (step 6).
+
+---

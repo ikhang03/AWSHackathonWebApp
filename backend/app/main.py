@@ -140,8 +140,8 @@ def make_app(engine: Engine) -> FastAPI:
             raise HTTPException(422, str(e))
 
     @app.get("/api/orders")
-    def all_orders() -> list[dict]:
-        return list_orders(db())
+    def all_orders(phone: str | None = None) -> list[dict]:
+        return list_orders(db(), phone)
 
     @app.get("/api/orders/{order_id}")
     def one_order(order_id: int) -> dict:

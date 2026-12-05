@@ -64,8 +64,9 @@ export async function placeOrder(payload: {
   return res.json();
 }
 
-export async function fetchOrders(): Promise<Order[]> {
-  const res = await fetch('/api/orders');
+export async function fetchOrders(phone?: string): Promise<Order[]> {
+  const url = phone ? `/api/orders?phone=${encodeURIComponent(phone)}` : '/api/orders';
+  const res = await fetch(url);
   if (!res.ok) throw new Error(`API error ${res.status}`);
   return res.json();
 }

@@ -109,9 +109,12 @@ def _order_dict(conn, order_row) -> dict:
     }
 
 
-def list_orders(engine: Engine) -> list[dict]:
+def list_orders(engine: Engine, phone: str | None = None) -> list[dict]:
     with engine.connect() as conn:
-        rows = conn.execute(select(orders).order_by(orders.c.id.desc())).all()
+        stmt = select(orders).order_by(orders.c.id.desc())
+        if phone:
+            stmt = stmt.where(orders.c.phone == phone)
+        rows = conn.execute(stmt).all()
         return [_order_dict(conn, r) for r in rows]
 
 

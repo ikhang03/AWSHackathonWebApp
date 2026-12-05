@@ -8,7 +8,7 @@
   - [x] Step 1: skeleton, root commands, npm run dev (verified 2026-12-05: dev boots both servers, proxy OK, 4 vitest + 18 pytest green, seed resets)
   - [x] Step 2: models, API, seed, images (verified 2026-12-05: orders API, product add/edit API, 33 pytest + 4 vitest green, app boots)
   - [ ] Step 3: shipping/stock rules + pytest
-  - [ ] Step 4: store pages
+  - [x] Step 4: store pages (verified 2026-12-05: tsc build + 4 vitest + 33 pytest green; visual/e2e check in step 6)
   - [ ] Step 5: admin pages
   - [ ] Step 6: e2e Playwright
   - [ ] Step 7: bonus (if time)

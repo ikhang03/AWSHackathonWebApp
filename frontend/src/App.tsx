@@ -1,31 +1,29 @@
-import { useEffect, useState } from 'react';
-import { fetchProducts, type Product } from './api';
+import { Route, Routes } from 'react-router-dom';
+import { Header } from './components/Header';
+import { CartProvider } from './cart';
+import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { ConfirmationPage } from './pages/ConfirmationPage';
+import { Home } from './pages/Home';
+import { OrderLookup } from './pages/OrderLookup';
+import { ProductPage } from './pages/ProductPage';
 
 export function App() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetchProducts()
-      .then(setProducts)
-      .catch((e) => setError(String(e)));
-  }, []);
-
-  if (error) return <p className="page">Không tải được sản phẩm: {error}</p>;
-
   return (
-    <main className="page">
-      <h1>Thiết bị của shop</h1>
-      <ul className="product-list">
-        {products.map((p) => (
-          <li key={p.id} className="product-row">
-            <span>{p.name}</span>
-            <span>{p.grade}</span>
-            <span>{p.battery !== null ? `${p.battery}%` : '—'}</span>
-            <span>{p.price.toLocaleString('vi-VN')} ₫</span>
-          </li>
-        ))}
-      </ul>
-    </main>
+    <CartProvider>
+      <div className="shell">
+        <Header />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/san-pham/:id" element={<ProductPage />} />
+          <Route path="/gio-hang" element={<CartPage />} />
+          <Route path="/thanh-toan" element={<CheckoutPage />} />
+          <Route path="/xac-nhan/:id" element={<ConfirmationPage />} />
+          <Route path="/tra-cuu-don" element={<OrderLookup />} />
+          <Route path="*" element={<main className="page"><p className="empty">Không tìm thấy trang.</p></main>} />
+        </Routes>
+        <footer className="site-footer">Take Ownership — thiết bị cũ đã kiểm định.</footer>
+      </div>
+    </CartProvider>
   );
 }
