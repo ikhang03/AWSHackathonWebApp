@@ -13,7 +13,10 @@ Mở `http://localhost:5173` — store cho khách. Admin ở `http://localhost:5
 
 ## Nhóm
 
+- Ngô Í Khang (thí sinh, chỉ dẫn và kiểm duyệt toàn bộ)
 - Kiro + AgentWorks (bot: HackathonWebApp), theo chỉ dẫn của thí sinh.
+
+> Lưu ý: đề yêu cầu nhóm tối thiểu 2 người, ghi đủ tên. Hiện mới có 1 thí sinh — cần thêm ít nhất 1 tên nữa trước khi nộp.
 
 ## Lệnh
 
