@@ -83,9 +83,10 @@ Test dùng DB riêng, không đụng dữ liệu thật.
 
 ## Trạng thái hiện tại của repo
 
-- Setup xong: AgentWorks `.kiro/` đã copy, đã push lên https://github.com/ikhang03/AWSHackathonWebApp
-- Chưa có code: chưa có `frontend/`, `backend/`, `package.json` root, `e2e/`.
-- Tools máy: git 2.45, node 22.15, npm 10.9, uv 0.12.23 — đạt yêu cầu.
+- Hoàn thành: web shop Take Ownership trọn 8 tiêu chí + 7 extras (sort, cart qua refresh, validate SĐT/email, xóa sản phẩm có xác nhận, đổi trạng thái đơn + trả stock khi hủy, tra cứu đơn theo SĐT, tổng quan admin; tự chọn: hiện tồn kho trên thẻ sản phẩm).
+- Cấu trúc: `frontend/` React+Vite+TS, `backend/` FastAPI (uv), SQLite qua SQLAlchemy Core, `e2e/` Playwright (channel chrome), `package.json` root npm workspace, `pyproject.toml` + `uv.lock` ở root.
+- Lệnh: `npm install`, `npm run dev`, `npm run seed`, `npm test` đều chạy đúng; `npm test` = 4 Vitest + 42 pytest + 4 e2e, tất cả pass.
+- Đã có `SUBMISSION.md` ở root.
 
 ## Thứ tự nên làm (khi bấm giờ)
 
