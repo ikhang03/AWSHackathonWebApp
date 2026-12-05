@@ -30,3 +30,10 @@
 **Context**: Step 1 done; committing. Note: one interruption (backend connection lost) during cleanup; recovered, no state lost.
 
 ---
+## Implementation — Step 2: full API
+**Timestamp**: 2026-12-05T11:02:00+07:00
+**User Message**: "Tiếp tục bước 2"
+**Agent Reply**: Added backend/app/orders.py (create/list/get order: server-side prices, stock check, shipping rule, stock decrement, TO- code), refactored main.py to make_app(engine) factory, product add/edit endpoints with battery/category/grade/price/stock validation, /api/images for admin photo picker, frontend api.ts client functions. 33 pytest (incl. 12 API tests on throwaway DB) + 4 vitest pass; app boots, routes 200.
+**Context**: Step 2 done; committing.
+
+---

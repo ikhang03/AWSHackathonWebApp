@@ -6,7 +6,7 @@
 - [x] Delivery Planning
 - [ ] Unit 1 — Implementation (store + admin + tests)
   - [x] Step 1: skeleton, root commands, npm run dev (verified 2026-12-05: dev boots both servers, proxy OK, 4 vitest + 18 pytest green, seed resets)
-  - [ ] Step 2: models, API, seed, images
+  - [x] Step 2: models, API, seed, images (verified 2026-12-05: orders API, product add/edit API, 33 pytest + 4 vitest green, app boots)
   - [ ] Step 3: shipping/stock rules + pytest
   - [ ] Step 4: store pages
   - [ ] Step 5: admin pages
