@@ -51,3 +51,10 @@
 **Context**: Step 5 committed. Next: e2e Playwright (step 6).
 
 ---
+## Implementation — Step 6: e2e Playwright
+**Timestamp**: 2026-12-05T12:00:00+07:00
+**User Message**: "Tiếp tục bước 6", then "check error" / "check" during debugging
+**Agent Reply**: e2e workspace with @playwright/test (channel 'chrome', self-starting app via webServer, DB SHOP_DB=data/e2e.db reset by start.mjs; Node 22 .cmd spawn needs shell:true). Tests: home (10 devices, badges, battery numbers, 2 sold-out, zero console errors), search+grade filter, full order flow (add, qty change, remove line, shipping 30k/free branches, required+phone+email validation, order code TO-, admin shows order, stock 30->28), sold-out cannot be bought. Fixed real bugs found by e2e: favicon 404 console error, checkout label a11y (error span inside label polluted accessible name), checkout redirect-after-clear race (render-time navigate -> useEffect + placed flag). Full npm test: 4 vitest + 33 pytest + 4 e2e all pass.
+**Context**: Step 6 done. Steps 1-6 complete; next: success-criteria pass, bonus if time, SUBMISSION, push.
+
+---

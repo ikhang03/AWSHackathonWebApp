@@ -1,6 +1,7 @@
 """Database setup: engine, tables, and first-run seeding. SQLAlchemy Core only."""
 
 import json
+import os
 from pathlib import Path
 
 from sqlalchemy import Column, ForeignKey, Integer, MetaData, String, Table, Text, create_engine, insert, select
@@ -9,7 +10,7 @@ from sqlalchemy.engine import Engine
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = BACKEND_DIR.parent
 SEED_FILE = REPO_ROOT / "seed" / "seed-products.json"
-DB_PATH = BACKEND_DIR / "data" / "shop.db"
+DB_PATH = Path(os.environ.get("SHOP_DB", "")) if os.environ.get("SHOP_DB") else BACKEND_DIR / "data" / "shop.db"
 DB_URL = f"sqlite:///{DB_PATH}"
 
 CATEGORIES = {

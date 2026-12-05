@@ -10,7 +10,7 @@
   - [ ] Step 3: shipping/stock rules + pytest
   - [x] Step 4: store pages (verified 2026-12-05: tsc build + 4 vitest + 33 pytest green; visual/e2e check in step 6)
   - [x] Step 5: admin pages (verified 2026-12-05: tsc build OK, vitest 4/4; admin products add/edit + orders table with detail)
-  - [ ] Step 6: e2e Playwright
+  - [x] Step 6: e2e Playwright (verified 2026-12-05: 4 e2e pass in Chrome, app self-started, own DB, no console errors)
   - [ ] Step 7: bonus (if time)
 - [ ] Build and Verify
 - [ ] SUBMISSION.md, commit, push

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { placeOrder } from '../api';
 import { useCart } from '../cart';
@@ -21,14 +21,15 @@ export function CheckoutPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [apiError, setApiError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const placed = useRef(false);
 
   const shipping = shippingFee(cart.subtotal);
   const total = cart.subtotal + shipping;
 
-  if (cart.items.length === 0) {
-    navigate('/gio-hang', { replace: true });
-    return null;
-  }
+  // An empty cart only sends the visitor back before anything was placed.
+  useEffect(() => {
+    if (cart.items.length === 0 && !placed.current) navigate('/gio-hang', { replace: true });
+  }, [cart.items.length, navigate]);
 
   function set(field: keyof typeof form, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -60,6 +61,7 @@ export function CheckoutPage() {
         address: form.address.trim(),
         lines: cart.items.map((i) => ({ product_id: i.product_id, quantity: i.quantity })),
       });
+      placed.current = true;
       cart.clear();
       navigate(`/xac-nhan/${order.id}`, { state: { order } });
     } catch (err) {
@@ -69,16 +71,21 @@ export function CheckoutPage() {
   }
 
   const field = (name: keyof typeof form, label: string, type = 'text') => (
-    <label className="field">
-      {label}
+    <div className="field">
+      <label htmlFor={`co-${name}`}>{label}</label>
       <input
+        id={`co-${name}`}
         type={type}
         value={form[name]}
         onChange={(e) => set(name, e.target.value)}
         aria-invalid={Boolean(errors[name])}
       />
-      {errors[name] && <span className="field-error">{errors[name]}</span>}
-    </label>
+      {errors[name] && (
+        <span id={`co-${name}-err`} className="field-error">
+          {errors[name]}
+        </span>
+      )}
+    </div>
   );
 
   return (
@@ -88,15 +95,16 @@ export function CheckoutPage() {
         {field('customer_name', 'Họ và tên')}
         {field('phone', 'Số điện thoại')}
         {field('email', 'Email', 'email')}
-        <label className="field">
-          Địa chỉ
+        <div className="field">
+          <label htmlFor="co-address">Địa chỉ</label>
           <input
+            id="co-address"
             value={form.address}
             onChange={(e) => set('address', e.target.value)}
             aria-invalid={Boolean(errors.address)}
           />
           {errors.address && <span className="field-error">{errors.address}</span>}
-        </label>
+        </div>
 
         <div className="totals">
           <div className="totals-row">
