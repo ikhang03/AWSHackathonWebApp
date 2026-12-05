@@ -9,7 +9,7 @@
   - [x] Step 2: models, API, seed, images (verified 2026-12-05: orders API, product add/edit API, 33 pytest + 4 vitest green, app boots)
   - [ ] Step 3: shipping/stock rules + pytest
   - [x] Step 4: store pages (verified 2026-12-05: tsc build + 4 vitest + 33 pytest green; visual/e2e check in step 6)
-  - [ ] Step 5: admin pages
+  - [x] Step 5: admin pages (verified 2026-12-05: tsc build OK, vitest 4/4; admin products add/edit + orders table with detail)
   - [ ] Step 6: e2e Playwright
   - [ ] Step 7: bonus (if time)
 - [ ] Build and Verify

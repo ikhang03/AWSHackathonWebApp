@@ -44,3 +44,10 @@
 **Context**: Step 4 committed. Console-error check happens in e2e (step 6).
 
 ---
+## Implementation — Step 5: admin UI
+**Timestamp**: 2026-12-05T11:30:00+07:00
+**User Message**: "Tiếp tục bước 5"
+**Agent Reply**: Built AdminProducts (table with grade badge + battery + stock, add/edit form: category/grade selects, battery disabled for accessories, price/stock validation, image picker from /api/images incl. none), AdminOrders (newest first, code/date/customer/total/status VN labels, expandable line detail). Fixed TS18047 null check. Build OK, vitest 4/4 (backend untouched; full suite deferred under tight memory).
+**Context**: Step 5 committed. Next: e2e Playwright (step 6).
+
+---

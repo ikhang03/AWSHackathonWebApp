@@ -579,3 +579,55 @@ a:hover {
   font-family: var(--font-accent);
   font-style: italic;
 }
+
+/* Admin */
+
+.admin-nav {
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.product-form {
+  margin-bottom: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.9rem;
+  margin: 0.75rem 0;
+}
+
+.form-grid .span-2 {
+  grid-column: span 2;
+}
+
+.field select,
+.field textarea {
+  background: var(--panel);
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.order-detail p {
+  margin: 0 0 0.5rem;
+}
+
+.inner-table {
+  width: auto;
+  margin-bottom: 0.5rem;
+}
+
+.inner-table td {
+  border-bottom: 1px solid var(--bg);
+  padding: 0.25rem 0.75rem 0.25rem 0;
+}
+
+.small {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
