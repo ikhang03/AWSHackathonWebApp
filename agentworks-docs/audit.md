@@ -58,3 +58,10 @@
 **Context**: Step 6 done. Steps 1-6 complete; next: success-criteria pass, bonus if time, SUBMISSION, push.
 
 ---
+## Implementation — Step 7: bonus
+**Timestamp**: 2026-12-05T12:20:00+07:00
+**User Message**: "làm tiếp phần sort giá/battery, xóa sản phẩm, đổi trạng thái đơn + trả stock, tổng quan admin" then "check"/"tiếp tục"
+**Agent Reply**: Sort (default/price asc-desc/battery desc) on home; delete product with window.confirm, refused when product appears in an order (history kept); order status change with Cancelled restock, cancelled orders locked; admin overview /admin (revenue excl. cancelled incl. shipping, order count, low stock <=3 incl. sold-out); stock shown on product cards (self-chosen feature). New endpoints tested by test_admin.py (9 tests). npm test full: 4 vitest + 42 pytest + 4 e2e pass; build OK.
+**Context**: Steps 1-7 complete. Next: SUBMISSION.md, anchor memory update, commit, push.
+
+---

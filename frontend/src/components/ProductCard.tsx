@@ -23,6 +23,15 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         <p className="card-category">{product.categoryName}</p>
         <BatteryBar value={product.battery} />
+        <p className="card-stock">
+          {product.stock === 0 ? (
+            <span className="stock-out">Hết hàng</span>
+          ) : product.stock <= 3 ? (
+            <span className="stock-low">Còn {product.stock} máy</span>
+          ) : (
+            <span>Còn {product.stock} máy</span>
+          )}
+        </p>
         <p className="card-price">{formatVnd(product.price)}</p>
       </div>
     </Link>

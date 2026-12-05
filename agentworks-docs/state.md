@@ -11,7 +11,7 @@
   - [x] Step 4: store pages (verified 2026-12-05: tsc build + 4 vitest + 33 pytest green; visual/e2e check in step 6)
   - [x] Step 5: admin pages (verified 2026-12-05: tsc build OK, vitest 4/4; admin products add/edit + orders table with detail)
   - [x] Step 6: e2e Playwright (verified 2026-12-05: 4 e2e pass in Chrome, app self-started, own DB, no console errors)
-  - [ ] Step 7: bonus (if time)
+  - [x] Step 7: bonus (verified 2026-12-05: sort, delete with confirm, status change + restock on cancel, admin overview, card stock, phone/email validation, cart persistence, order lookup; npm test 4+42+4 pass)
 - [ ] Build and Verify
 - [ ] SUBMISSION.md, commit, push
 

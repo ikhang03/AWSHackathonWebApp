@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header';
 import { CartProvider } from './cart';
 import { AdminOrders } from './pages/AdminOrders';
+import { AdminOverview } from './pages/AdminOverview';
 import { AdminProducts } from './pages/AdminProducts';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
@@ -22,6 +23,7 @@ export function App() {
           <Route path="/thanh-toan" element={<CheckoutPage />} />
           <Route path="/xac-nhan/:id" element={<ConfirmationPage />} />
           <Route path="/tra-cuu-don" element={<OrderLookup />} />
+          <Route path="/admin" element={<AdminOverview />} />
           <Route path="/admin/san-pham" element={<AdminProducts />} />
           <Route path="/admin/don-hang" element={<AdminOrders />} />
           <Route path="*" element={<main className="page"><p className="empty">Không tìm thấy trang.</p></main>} />

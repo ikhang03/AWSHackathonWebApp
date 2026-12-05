@@ -99,3 +99,43 @@ export async function fetchImages(): Promise<string[]> {
   return res.json();
 }
 
+export async function deleteProduct(id: string): Promise<void> {
+  const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: `API error ${res.status}` }));
+    throw new Error(err.detail ?? `API error ${res.status}`);
+  }
+}
+
+export async function setOrderStatus(id: number, status: string): Promise<Order> {
+  const res = await fetch(`/api/orders/${id}/status`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: `API error ${res.status}` }));
+    throw new Error(err.detail ?? `API error ${res.status}`);
+  }
+  return res.json();
+}
+
+export interface LowStockProduct {
+  id: string;
+  name: string;
+  stock: number;
+  grade: string;
+}
+
+export interface AdminStats {
+  revenue: number;
+  order_count: number;
+  low_stock: LowStockProduct[];
+}
+
+export async function fetchStats(): Promise<AdminStats> {
+  const res = await fetch('/api/admin/stats');
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  return res.json();
+}
+

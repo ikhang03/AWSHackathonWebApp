@@ -11,7 +11,7 @@ export function Header() {
         </Link>
         <nav className="header-nav">
           <Link to="/tra-cuu-don">Tra cứu đơn</Link>
-          <Link to="/admin/san-pham">Quản lý</Link>
+          <Link to="/admin">Quản lý</Link>
           <Link to="/gio-hang" className="cart-link">
             Giỏ hàng
             <span className="cart-count">{count}</span>

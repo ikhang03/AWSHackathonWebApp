@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   addProduct,
+  deleteProduct,
   fetchImages,
   fetchProducts,
   updateProduct,
@@ -42,6 +43,7 @@ export function AdminProducts() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [deleted, setDeleted] = useState<string | null>(null);
 
   const reload = useCallback(() => {
     fetchProducts()
@@ -53,6 +55,22 @@ export function AdminProducts() {
     reload();
     fetchImages().then(setImages).catch(() => setImages([]));
   }, [reload]);
+
+  async function onDelete(p: Product) {
+    setError(null);
+    if (!window.confirm(`Xóa "${p.name}"? Hành động này không hoàn tác.`)) return;
+    try {
+      await deleteProduct(p.id);
+      setDeleted(p.name);
+      if (editingId === p.id) {
+        setEditingId(null);
+        setForm(EMPTY);
+      }
+      reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
 
   const needsBattery = DEVICE_CATEGORIES.includes(form.category);
 
@@ -117,12 +135,14 @@ export function AdminProducts() {
     <main className="page">
       <h1>Quản lý sản phẩm</h1>
       <nav className="admin-nav">
+        <Link to="/admin">Tổng quan</Link>
         <Link to="/admin/don-hang">Đơn hàng</Link>
       </nav>
 
       <form className="panel product-form" onSubmit={submit}>
         <h2>{editingId ? `Sửa sản phẩm (${editingId})` : 'Thêm sản phẩm'}</h2>
         {saved && <p className="stock-in">Đã lưu.</p>}
+        {deleted && <p className="stock-in">Đã xóa: {deleted}</p>}
         {error && <p className="error">{error}</p>}
         <div className="form-grid">
           <label className="field">
@@ -243,6 +263,9 @@ export function AdminProducts() {
               <td>
                 <button className="btn-link" onClick={() => startEdit(p)}>
                   Sửa
+                </button>
+                <button className="btn-danger" onClick={() => onDelete(p)}>
+                  Xóa
                 </button>
               </td>
             </tr>

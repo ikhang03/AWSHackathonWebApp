@@ -118,6 +118,72 @@ def list_orders(engine: Engine, phone: str | None = None) -> list[dict]:
         return [_order_dict(conn, r) for r in rows]
 
 
+def set_order_status(engine: Engine, order_id: int, new_status: str) -> dict:
+    """Change an order's status. Cancelling puts every item back in stock."""
+    from .db import products as products_t
+
+    if new_status not in ("New", "Shipping", "Completed", "Cancelled"):
+        raise OrderError("unknown status")
+
+    with engine.begin() as conn:
+        order = conn.execute(select(orders).where(orders.c.id == order_id)).first()
+        if order is None:
+            raise LookupError("order not found")
+        if order.status == new_status:
+            return get_order(engine, order_id)
+        if order.status == "Cancelled":
+            raise OrderError("a cancelled order cannot change status")
+        conn.execute(update(orders).where(orders.c.id == order_id).values(status=new_status))
+        if new_status == "Cancelled":
+            lines = conn.execute(
+                select(order_lines).where(order_lines.c.order_id == order_id)
+            ).all()
+            for line in lines:
+                row = conn.execute(
+                    select(products_t).where(products_t.c.id == line.product_id)
+                ).first()
+                if row is not None:
+                    conn.execute(
+                        update(products_t)
+                        .where(products_t.c.id == line.product_id)
+                        .values(stock=row.stock + line.quantity)
+                    )
+    return get_order(engine, order_id)
+
+
+def delete_product(engine: Engine, product_id: str) -> None:
+    """Delete a product. Refused while it appears in any order (history is kept)."""
+    with engine.begin() as conn:
+        row = conn.execute(select(products).where(products.c.id == product_id)).first()
+        if row is None:
+            raise LookupError("product not found")
+        used = conn.execute(
+            select(order_lines.c.id).where(order_lines.c.product_id == product_id).limit(1)
+        ).first()
+        if used is not None:
+            raise OrderError("this product appears in an order and cannot be deleted")
+        conn.execute(products.delete().where(products.c.id == product_id))
+
+
+def admin_stats(engine: Engine) -> dict:
+    """Revenue (every order not cancelled, shipping included), orders, low stock."""
+    with engine.connect() as conn:
+        rows = conn.execute(select(orders.c.status, orders.c.total)).all()
+        products_rows = conn.execute(
+            select(products).where(products.c.stock <= 3).order_by(products.c.stock)
+        ).all()
+    active = [r for r in rows if r.status != "Cancelled"]
+    return {
+        "revenue": sum(r.total for r in active),
+        "order_count": len(rows),
+        "low_stock": [
+            {"id": p.id, "name": p.name, "stock": p.stock, "grade": p.grade}
+            for p in products_rows
+        ],
+    }
+
+
+
 def get_order(engine: Engine, order_id: int) -> dict:
     with engine.connect() as conn:
         row = conn.execute(select(orders).where(orders.c.id == order_id)).first()

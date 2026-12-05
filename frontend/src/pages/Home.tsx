@@ -25,6 +25,7 @@ export function Home() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [grade, setGrade] = useState('');
+  const [sort, setSort] = useState('default');
 
   useEffect(() => {
     fetchProducts()
@@ -34,13 +35,23 @@ export function Home() {
 
   const filtered = useMemo(() => {
     const q = normalize(search.trim());
-    return products.filter((p) => {
+    const list = products.filter((p) => {
       if (q && !normalize(p.name).includes(q)) return false;
       if (category && p.category !== category) return false;
       if (grade && p.grade !== grade) return false;
       return true;
     });
-  }, [products, search, category, grade]);
+    switch (sort) {
+      case 'price-asc':
+        return [...list].sort((a, b) => a.price - b.price);
+      case 'price-desc':
+        return [...list].sort((a, b) => b.price - a.price);
+      case 'battery-desc':
+        return [...list].sort((a, b) => (b.battery ?? -1) - (a.battery ?? -1));
+      default:
+        return list;
+    }
+  }, [products, search, category, grade, sort]);
 
   return (
     <main className="page">
@@ -75,6 +86,12 @@ export function Home() {
               {info.label}
             </option>
           ))}
+        </select>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sắp xếp">
+          <option value="default">Sắp xếp: mặc định</option>
+          <option value="price-asc">Giá: thấp → cao</option>
+          <option value="price-desc">Giá: cao → thấp</option>
+          <option value="battery-desc">Pin: cao → thấp</option>
         </select>
       </div>
 

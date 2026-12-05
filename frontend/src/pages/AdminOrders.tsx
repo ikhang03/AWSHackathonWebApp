@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchOrders, type Order } from '../api';
+import { fetchOrders, setOrderStatus, type Order } from '../api';
 import { formatVnd } from '../format';
 
 export const STATUS_VN: Record<string, string> = {
@@ -21,6 +21,17 @@ export function AdminOrders() {
       .catch((e) => setError(String(e)));
   }, []);
 
+  async function changeStatus(o: Order, status: string) {
+    setError(null);
+    try {
+      await setOrderStatus(o.id, status);
+      setOrders(await fetchOrders());
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      setOrders(await fetchOrders());
+    }
+  }
+
   if (error) return <main className="page"><p className="error">{error}</p></main>;
   if (orders === null) return <main className="page"><p>Đang tải…</p></main>;
 
@@ -28,6 +39,7 @@ export function AdminOrders() {
     <main className="page">
       <h1>Đơn hàng</h1>
       <nav className="admin-nav">
+        <Link to="/admin">Tổng quan</Link>
         <Link to="/admin/san-pham">Sản phẩm</Link>
       </nav>
 
@@ -55,7 +67,24 @@ export function AdminOrders() {
                   <div className="mono small">{o.phone}</div>
                 </td>
                 <td className="mono">{formatVnd(o.total)}</td>
-                <td>{STATUS_VN[o.status] ?? o.status}</td>
+                <td>
+                  <span className={`status-pill status-${o.status}`}>
+                    {STATUS_VN[o.status] ?? o.status}
+                  </span>
+                  {o.status !== 'Cancelled' && (
+                    <select
+                      className="status-select"
+                      value={o.status}
+                      aria-label={`Trạng thái đơn ${o.code}`}
+                      onChange={(e) => changeStatus(o, e.target.value)}
+                    >
+                      <option value="New">Mới</option>
+                      <option value="Shipping">Đang giao</option>
+                      <option value="Completed">Hoàn tất</option>
+                      <option value="Cancelled">Hủy (trả hàng vào kho)</option>
+                    </select>
+                  )}
+                </td>
                 <td>
                   <button className="btn-link" onClick={() => setOpen(open === o.id ? null : o.id)}>
                     {open === o.id ? 'Ẩn' : 'Chi tiết'}

@@ -10,7 +10,15 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import Engine, select, update
 
 from .db import CATEGORIES, GRADES, get_engine, init_db, order_lines, orders, products
-from .orders import OrderError, create_order, get_order, list_orders
+from .orders import (
+    OrderError,
+    admin_stats,
+    create_order,
+    delete_product as delete_product_logic,
+    get_order,
+    list_orders,
+    set_order_status,
+)
 from .rules.shipping import FREE_THRESHOLD, FLAT_FEE, shipping_fee, total_price
 from .rules.stock import can_buy, validate_battery
 
@@ -149,6 +157,29 @@ def make_app(engine: Engine) -> FastAPI:
             return get_order(db(), order_id)
         except LookupError:
             raise HTTPException(404, "order not found")
+
+    @app.put("/api/orders/{order_id}/status")
+    def order_status(order_id: int, body: dict) -> dict:
+        try:
+            return set_order_status(db(), order_id, body.get("status", ""))
+        except OrderError as e:
+            raise HTTPException(422, str(e))
+        except LookupError:
+            raise HTTPException(404, "order not found")
+
+    @app.delete("/api/products/{product_id}")
+    def remove_product(product_id: str) -> dict:
+        try:
+            delete_product_logic(db(), product_id)
+        except OrderError as e:
+            raise HTTPException(422, str(e))
+        except LookupError:
+            raise HTTPException(404, "product not found")
+        return {"deleted": product_id}
+
+    @app.get("/api/admin/stats")
+    def stats() -> dict:
+        return admin_stats(db())
 
     @app.get("/api/shipping-preview")
     def shipping_preview(subtotal: int) -> dict:

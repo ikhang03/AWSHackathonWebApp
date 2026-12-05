@@ -631,3 +631,98 @@ a:hover {
   font-size: 0.85rem;
   color: var(--ink-soft);
 }
+
+/* Order status */
+
+.status-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.4rem;
+}
+
+.status-New {
+  background: var(--info);
+  color: #fff;
+}
+
+.status-Shipping {
+  background: var(--secondary);
+  color: var(--ink);
+}
+
+.status-Completed {
+  background: var(--primary);
+  color: var(--ink);
+}
+
+.status-Cancelled {
+  background: var(--alert);
+  color: #fff;
+}
+
+.status-select {
+  margin-top: 0.25rem;
+  background: var(--bg);
+  border: none;
+  border-radius: 8px;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  color: var(--ink);
+}
+
+/* Admin overview */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.stat-label {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.low-stock-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.low-stock-list li {
+  display: flex;
+  justify-content: space-between;
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem;
+}
+
+.card-stock {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.stock-low {
+  color: var(--tertiary-dark);
+  font-weight: 600;
+}
