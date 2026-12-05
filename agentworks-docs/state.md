@@ -1,0 +1,22 @@
+# State
+
+## Workflow
+- [x] Workspace Scan
+- [x] Requirements Analysis (Lean)
+- [x] Delivery Planning
+- [ ] Unit 1 — Implementation (store + admin + tests)
+  - [x] Step 1: skeleton, root commands, npm run dev (verified 2026-12-05: dev boots both servers, proxy OK, 4 vitest + 18 pytest green, seed resets)
+  - [ ] Step 2: models, API, seed, images
+  - [ ] Step 3: shipping/stock rules + pytest
+  - [ ] Step 4: store pages
+  - [ ] Step 5: admin pages
+  - [ ] Step 6: e2e Playwright
+  - [ ] Step 7: bonus (if time)
+- [ ] Build and Verify
+- [ ] SUBMISSION.md, commit, push
+
+## Addon Configuration
+No addon toggles configured; none enforced.
+
+## Detail level
+Lean (90-minute challenge, requirements pre-specified).

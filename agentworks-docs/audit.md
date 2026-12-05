@@ -1,0 +1,32 @@
+# Audit Log
+
+## Workspace Scan
+**Timestamp**: 2026-12-05T10:42:00+07:00
+**User Message**: "Đọc file docs/NEO-BOOT-MEMORY.md trong thư mục dự án trước khi làm bất cứ điều gì. [...] Bắt đầu: đọc docs/NEO-BOOT-MEMORY.md, rồi làm bước 1 (khung dự án + npm run dev chạy được), báo tôi khi xong bước 1."
+**Agent Reply**: Read docs/NEO-BOOT-MEMORY.md (from upload) and workspace. Brownfield-lite repo: docs/ + seed/ + .kiro/ only, no code yet. Tools: git 2.45, node 22.15, npm 10.9, uv 0.12.23. Internet OK. Greenfield build, ordered plan supplied by user.
+**Context**: Workspace Scan complete. 10 seed products in seed/seed-products.json, images in seed/images/. Official refs: docs/requirements.md, docs/TECH_STACK.md, docs/BRAND.md.
+
+---
+
+## Requirements Analysis (Lean)
+**Timestamp**: 2026-12-05T10:42:30+07:00
+**User Message**: (as above, full task text)
+**Agent Reply**: Requirements fully specified in docs/requirements.md + anchor memory. No clarifying questions needed. Detail level: Lean. Scope: required part first (store, cart, checkout, admin products, admin orders), bonus only after 8 success criteria.
+**Context**: Requirements documented in agentworks-docs/requirements.md.
+
+---
+
+## Delivery Planning
+**Timestamp**: 2026-12-05T10:43:00+07:00
+**User Message**: (as above, full task text; user pre-approved the ordered plan)
+**Agent Reply**: Plan follows user's "Thứ tự nên làm": 1) skeleton + npm run dev, 2) models/API/seed/images, 3) shipping/stock rules + pytest, 4) store pages, 5) admin pages, 6) e2e, 7) bonus. One unit of work. User instructed: build each part, test, then continue; report after step 1.
+**Context**: Plan in agentworks-docs/execution-plan.md. User pre-authorized full sequence in the task text.
+
+---
+## Implementation — Step 1: project skeleton
+**Timestamp**: 2026-12-05T10:48:00+07:00
+**User Message**: (step 1 of the pre-approved plan from the original request)
+**Agent Reply**: Built root package.json (npm workspace, 4 commands, postinstall uv sync), pyproject.toml + uv.lock, backend FastAPI (app/main.py, app/db.py SQLAlchemy Core tables, seed loading, app/rules/shipping.py + stock.py, tests), backend/seed.py reset CLI, frontend React+Vite+TS with /api proxy, format.ts + Vitest tests, docs/ 5 brand CSS tokens. Verified: uv sync, seed CLI, /api/products (10 items), /images/*.jpg 200, npm install, npm test (4 vitest + 18 pytest passed), npm run dev boots both (frontend 5173 200, proxy api 200, proxy image 200). Frontend still minimal product list — store UI is step 4.
+**Context**: Step 1 done; committing. Note: one interruption (backend connection lost) during cleanup; recovered, no state lost.
+
+---
